@@ -5,7 +5,7 @@ A pattern for handling API calls we use is handler objects. They are defined suc
 ```ts
 async function HandleCallCategory ( req: API.CallCategory, ws?: Socket ): Promise<API.CallResponseType> {
     if ( req.type in SomeHandler ) {
-        return await SomeHandler( req, ws );
+        return await SomeHandler[req.type]( req, ws );
     }
 }
 
