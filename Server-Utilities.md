@@ -15,6 +15,11 @@ The [Reactive.ts](./../blob/main/Source/Server/Reactive.ts) file defines the `Re
 
 A reactive is a wrapper for a value, which has an event for when the value changes. It also can be synchronized with another reactive with a `WeakRef`.
 
+## Aggregate reactive
+It is also possible to create an aggregate reactive with `CreateReactiveAggregate<Tin, Tout>`.
+
+This will create a reactive whose value will be determined based on several input reactives of a homogenous type.
+
 # Pools
 The [Subscription.ts](./../blob/main/Source/Server/Subscription.ts) file defines 2 pool types:
 * `SubscribablePool<T>` - any object which has an event for when an entry is added and removed as well as a way to get all current entries
