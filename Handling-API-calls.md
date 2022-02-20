@@ -34,3 +34,41 @@ intellisense. You might need to provide it with the generic types in such case.
 
 ## Types
 The handlers are fed an `Uncertain<T>` request. This type makes it so all fields are possibly undefined (and omits the request type for your convenience, since its already known). This is done so that you need to check if user input if valid, preferably with `typeof` rather than `!= undefined`.
+
+# Subscribing Web Sockets
+`API.Subscribe*` calls will subscribe a Web Socket to a `Heartbeat` event. The pattern for handling this is as follows:
+```ts
+if ( wsSubscriptions.canSubscribe( ws, 'subscription-type' ) ) {
+    function addOrUpdate ( data: Tdata, kind: 'added' | 'updated' ) {
+        ws.send( {
+            type: 'heartbeat-type',
+            kind: kind,
+            data: { id: data.id, ... }
+        } );
+    }
+
+    function remove ( data: Tdata ) {
+        ws.send( {
+            type: 'heartbeat-type',
+            kind: 'removed',
+            dataId: data.id // do not use "id:". it is reserved
+        } );
+    }
+
+    var subscription = CreatePoolSubscription<Tdata>(
+        somePool,
+        data => addOrUpdate( data, 'added' ),
+        data => remove( data ), {
+            ignoreExistingEntries: true // we ignore existing entries because they are sent with the response to this request
+        }
+    ).ReactTo( 
+        data => data.reactiveA, 
+        data => addOrUpdate( data, 'updated' )
+    ).ReactTo( 
+        data => data.reactiveB,   
+        data => addOrUpdate( data, 'updated' )
+    );
+
+    wsSubscriptions.createSubscription( ws, 'subscription-type', subscription.unsubscribe );
+}
+```
