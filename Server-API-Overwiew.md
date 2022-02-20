@@ -30,7 +30,7 @@ The response to a Http[s] request will have a `json/application` MIME type.
 
 An invalid call, such as a Web Socket call that is not a JSON object or a Http[s] call to an invalid location will result in an `{ error: 'incorrect API call' }` response.
 
-## Client Call Categories
+## Client call categories
 ### Request
 An `Api.Request*` call:
 * Has a `type: string` field. If this field is an invalid value, the server will respond with `{ error: 'Invalid request' }`
@@ -48,7 +48,7 @@ An `API.Message*` call:
 * Might require an API.SessionRequest header
 * Is a fire-and-forget call and will not generate a server response
 
-## Server Call Categories
+## Server call categories
 ### Response
 An `API.Response*`:
 * Has to mirror the `{ id: number }` request header if present
