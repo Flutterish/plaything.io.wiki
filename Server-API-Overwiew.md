@@ -16,7 +16,7 @@ To identify a response to a given message - if one is expected - a Web Socket ca
 Web Sockets do not need to send session keys over (when a message requires it) because the server automatically maps a Web Socket to a session.
 Nevertheless, when a Web Socket disconnects, that mapping is removed but can simply be restored with the `RequestSessionReconnect` which accepts a `{ sessionKey: string }` field. This field is included in all session messages, but is optional for Web Sockets as long as the internal mapping exists.
 
-## Http Requests
+## Http[s] Requests
 Http[s] requests have their own request-response identification system and as such do not need the `id` header, however it can still be used.
 
 Http[s] requests are realized at the `/api/<type>` or `/api/<SESSION_KEY>/<type>` endpoint.
