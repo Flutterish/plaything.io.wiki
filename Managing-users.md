@@ -20,3 +20,6 @@ makeUserSync(
 # Managing device pools
 When you create devices, or an integration such as buttplug.io does, they will usually be added to a pool.
 You can and should use it to give access to specific devices to specific users.
+
+If you want to curate a list of devices, use `CreatePool<Device>` to make a pool and add specific devices to it,
+then give access to it to a user.
