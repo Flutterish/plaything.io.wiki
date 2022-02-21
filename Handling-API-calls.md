@@ -1,4 +1,4 @@
-In general, you should statically check of you handled all possible API call types and never trust user input.
+In general, you should statically check if you handled all possible API call types and never trust user input.
 
 # API handler object
 A pattern for handling API calls we use is handler objects. They are defined such that:
