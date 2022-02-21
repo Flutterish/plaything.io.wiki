@@ -47,9 +47,10 @@ The [Subscription.ts](./../blob/main/Source/Server/Subscription.ts) file defines
 A pool subscription is a wrapper for event listeners linked to a pool.
 ## Pool Subscription
 A pool subscription can be created with the `CreatePoolSubscription` function. The parameters are:
-* the pool to subscribe to
-* what to do when an entry is added. This callback has 2 arguments - the entry and whether it already was in the pool when creating the subscription
-* what to do when an entry is removed
+* The pool to subscribe to
+* What to do when an entry is added. This callback has 2 arguments - the entry and whether it already was in the pool when creating the subscription
+* What to do when an entry is removed
+* Filter options
 
 The returned object has a `ReactTo<T>` and `unsubscribe` function.
 
