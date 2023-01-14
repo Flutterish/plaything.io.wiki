@@ -12,7 +12,7 @@ Simply add these entries to the list:
 ```ts
 makeUserSync( 
     'Username', 
-    'password', // this is hashed, but it it plaintext in source code. currently you can not precompute the hash
+    'password', // this is hashed, but it is plaintext in source code. currently you can not precompute the hash
     ...devicePools
 )
 ```
